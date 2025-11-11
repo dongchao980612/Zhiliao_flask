@@ -1,0 +1,148 @@
+/* 基础样式重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+
+body {
+    background-color: #f8faf6;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* 顶部导航栏 */
+.top-bar {
+    background-color: #2d6a4f; /* 蔬菜绿主色调 */
+    padding: 0.8rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    text-decoration: none;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.logo-icon {
+    font-size: 1.5em;
+}
+
+.user-actions {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.user-actions a {
+    color: white;
+    text-decoration: none;
+    padding: 0.4rem 0.8rem;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+.user-actions a:hover {
+    background-color: #1b4d3e;
+}
+
+.user-actions a.publish-btn {
+    background-color: #4895ef;
+}
+
+.user-actions a.publish-btn:hover {
+    background-color: #3a7bc8;
+}
+
+/* 分类导航 */
+.category-nav {
+    background-color: white;
+    border-bottom: 1px solid #e0e9df;
+    padding: 0.8rem 5%;
+}
+
+.category-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.category-list li a {
+    text-decoration: none;
+    color: #555;
+    font-size: 1rem;
+    padding: 0.3rem 0;
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s;
+}
+
+.category-list li a:hover,
+.category-list li a.active {
+    color: #2d6a4f;
+    border-bottom-color: #2d6a4f;
+    font-weight: 500;
+}
+
+/* 主内容区 */
+.container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 2rem;
+}
+
+main {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    padding: 2rem;
+    min-height: 500px;
+}
+
+/* 页脚 */
+footer {
+    background-color: #2d6a4f;
+    color: #e8f5e9;
+    text-align: center;
+    padding: 2rem 5%;
+    margin-top: 3rem;
+    font-size: 0.9rem;
+}
+
+.footer-links {
+    margin-bottom: 1rem;
+}
+
+.footer-links a {
+    color: #e8f5e9;
+    margin: 0 0.8rem;
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .top-bar {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem 5%;
+    }
+
+    .category-list {
+        gap: 1rem;
+    }
+
+    main {
+        padding: 1.5rem;
+    }
+}

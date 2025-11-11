@@ -1,0 +1,3 @@
+SECRET_KEY = "1234566789"
+SQLALCHEMY_DATABASE_URI = 'sqlite:///articles.db'
+SQLALCHEMY_TRACK_MODIFICATIONS = False  # 关闭不必要的警告

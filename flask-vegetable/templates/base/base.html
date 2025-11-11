@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}知了蔬菜{% endblock %} - 专业蔬菜种植与资讯平台</title>
+
+    <!-- 引入外部CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <div class="top-bar">
+        <a href="/" class="logo">
+            <span class="logo-icon">🥬</span>
+            知了蔬菜网
+        </a>
+        <div class="user-actions">
+            <a href="/">首页</a>
+            <a href="/pub" class="publish-btn">发布资讯</a>
+            <a href="/login">登录</a>
+            <a href="/register">注册</a>
+        </div>
+    </div>
+
+    <!-- 分类导航 -->
+    <nav class="category-nav">
+        <ul class="category-list">
+            <li><a href="/">全部蔬菜</a></li>
+
+            {% for category in categories %}
+                <li><a href="#">{{category.name}}</a></li>
+            {% endfor %}
+   
+        </ul>
+    </nav>
+
+    <!-- 主内容区 -->
+    <div class="container">
+        <main>
+            {% block main %}{% endblock %}
+        </main>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="footer-links">
+            <a href="/about">关于我们</a>
+            <a href="/contact">联系我们</a>
+            <a href="/terms">使用条款</a>
+            <a href="/privacy">隐私政策</a>
+        </div>
+        <p>Copyright © 2008-2025 知了蔬菜网 - 专注于蔬菜种植技术与市场资讯</p>
+    </footer>
+
+    <!-- 引入外部JS -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/jquery.js') }}"></script>
+    {% block script %}{% endblock %}
+</body>
+</html>

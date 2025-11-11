@@ -1,0 +1,21 @@
+{% extends 'base/base.html' %}
+
+{% block title %}编辑文章{% endblock %}
+
+{% block main %}
+    <h2>编辑文章</h2>
+    <form method="post">
+        <div class="form-group">
+            <label for="title">标题</label>
+            <input type="text" id="title" name="title" value="{{ article.title }}" required>
+        </div>
+        <div class="form-group">
+            <label for="content">内容</label>
+            <textarea id="content" name="content" rows="10" required>{{ article.content }}</textarea>
+        </div>
+        <div style="display: flex; gap: 1rem;">
+            <button type="submit">保存修改</button>
+            <a href="/detail/{{ article.id }}" class="btn" style="background-color: #95a5a6; color: white; padding: 0.8rem 1.5rem; text-decoration: none;">取消</a>
+        </div>
+    </form>
+{% endblock %}

@@ -1,0 +1,176 @@
+{% extends 'base/base.html' %}
+
+{% block title %}{{ vegetable.name }} - 知了蔬菜网{% endblock %}
+
+{% block head %}
+<style>
+    .vegetable-detail {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+    }
+    .vegetable-img {
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+    .vegetable-img img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+    .vegetable-info h1 {
+        color: #2d6a4f;
+        margin-bottom: 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid #e0e9df;
+    }
+    .info-item {
+        margin: 1rem 0;
+        padding: 0.8rem;
+        background-color: #f8faf6;
+        border-radius: 6px;
+    }
+    .info-label {
+        font-weight: bold;
+        color: #2d6a4f;
+        margin-right: 0.5rem;
+    }
+    .content-section {
+        margin-top: 2rem;
+        grid-column: 1 / -1;
+    }
+    .content-section h2 {
+        color: #2d6a4f;
+        margin-bottom: 1rem;
+        font-size: 1.4rem;
+    }
+    .planting-tips {
+        background-color: #f0f7f2;
+        border-left: 4px solid #2d6a4f;
+        padding: 1rem;
+        margin: 1.5rem 0;
+        border-radius: 0 4px 4px 0;
+    }
+    .comment-area {
+        margin-top: 3rem;
+        grid-column: 1 / -1;
+    }
+    .comment-list {
+        margin-top: 1.5rem;
+    }
+    .comment-item {
+        padding: 1rem;
+        border-bottom: 1px solid #e0e9df;
+    }
+    .comment-author {
+        font-weight: bold;
+        color: #2d6a4f;
+    }
+    .comment-time {
+        color: #777;
+        font-size: 0.9rem;
+        margin-left: 1rem;
+    }
+    .comment-form {
+        margin-top: 1.5rem;
+    }
+    .comment-form textarea {
+        width: 100%;
+        padding: 1rem;
+        border: 1px solid #e0e9df;
+        border-radius: 6px;
+        min-height: 120px;
+        margin-bottom: 1rem;
+    }
+    .comment-form button {
+        background-color: #2d6a4f;
+        color: white;
+        border: none;
+        padding: 0.6rem 1.5rem;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+    }
+    .comment-form button:hover {
+        background-color: #1b4d3e;
+    }
+
+    @media (max-width: 768px) {
+        .vegetable-detail {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block main %}
+<div class="vegetable-detail">
+    <!-- 蔬菜图片 -->
+    <div class="vegetable-img">
+        <img src="{{ url_for('static', filename='images/'+vegetable.img) }}" alt="{{ vegetable.name }}">
+    </div>
+
+    <!-- 基本信息 -->
+    <div class="vegetable-info">
+        <h1>{{ vegetable.name }}</h1>
+        <div class="info-item">
+            <span class="info-label">类别：</span>
+            <span>{{ vegetable.category }}</span>
+        </div>
+        <div class="info-item">
+            <span class="info-label">成熟期：</span>
+            <span>{{ vegetable.maturity_period }}</span>
+        </div>
+        <div class="info-item">
+            <span class="info-label">适宜温度：</span>
+            <span>{{ vegetable.temperature }}</span>
+        </div>
+        <div class="info-item">
+            <span class="info-label">水分需求：</span>
+            <span>{{ vegetable.water_need }}</span>
+        </div>
+        <div class="info-item">
+            <span class="info-label">营养价值：</span>
+            <span>{{ vegetable.nutrition }}</span>
+        </div>
+    </div>
+
+    <!-- 详细内容 -->
+    <div class="content-section">
+        <h2>种植技术</h2>
+        <p>{{ vegetable.planting_tech }}</p>
+
+        <div class="planting-tips">
+            <h3>💡 种植小贴士</h3>
+            <p>{{ vegetable.tips }}</p>
+        </div>
+
+        <h2>市场行情</h2>
+        <p>{{ vegetable.market_info }}</p>
+    </div>
+
+    <!-- 评论区 -->
+    <div class="comment-area">
+        <h2>种植户评论 ({{ comments|length }})</h2>
+        <div class="comment-list">
+            {% for comment in comments %}
+            <div class="comment-item">
+                <div>
+                    <span class="comment-author">{{ comment.author }}</span>
+                    <span class="comment-time">{{ comment.time }}</span>
+                </div>
+                <p>{{ comment.content }}</p>
+            </div>
+            {% else %}
+            <p>暂无评论，欢迎分享您的种植经验~</p>
+            {% endfor %}
+        </div>
+
+        <div class="comment-form">
+            <textarea placeholder="分享您的种植经验或提问..."></textarea>
+            <button type="submit">提交评论</button>
+        </div>
+    </div>
+</div>
+{% endblock %}

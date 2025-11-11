@@ -1,0 +1,325 @@
+{% extends 'base/base.html' %}
+
+{% block title %}登录 - 知了蔬菜网{% endblock %}
+
+{% block head %}
+<style>
+    /* 登录容器整体样式 */
+    .login-wrap {
+        max-width: 420px;
+        margin: 3rem auto;
+        padding: 2.5rem;
+        background-color: white;
+        border-radius: 8px;
+        box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+        position: relative;
+    }
+
+    /* 标题样式 */
+    .login-title {
+        color: #2d6a4f;
+        text-align: center;
+        margin-bottom: 2rem;
+        font-size: 1.8rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.8rem;
+    }
+
+    .login-title::before,
+    .login-title::after {
+        content: "";
+        width: 30px;
+        height: 2px;
+        background-color: #e0e9df;
+    }
+
+    /* 图标装饰 */
+    .login-icon {
+        font-size: 2rem;
+        color: #2d6a4f;
+        text-align: center;
+        margin-bottom: 1.5rem;
+    }
+
+    /* 表单组样式 */
+    .form-group {
+        margin-bottom: 1.8rem;
+        position: relative;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 0.6rem;
+        color: #555;
+        font-weight: 500;
+        font-size: 0.95rem;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 0.9rem 1rem;
+        border: 1px solid #e0e9df;
+        border-radius: 4px;
+        font-size: 1rem;
+        transition: all 0.3s;
+        background-color: #f8faf6;
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: #2d6a4f;
+        box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.1);
+        background-color: white;
+    }
+
+    /* 输入框图标 */
+    .input-icon {
+        position: absolute;
+        right: 1rem;
+        top: 38px;
+        color: #999;
+        transition: color 0.3s;
+    }
+
+    .form-control:focus + .input-icon {
+        color: #2d6a4f;
+    }
+
+    /* 记住密码和忘记密码 */
+    .form-extra {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 1rem 0 2rem;
+        font-size: 0.9rem;
+    }
+
+    .remember-me {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: #555;
+    }
+
+    .remember-me input {
+        width: 16px;
+        height: 16px;
+        accent-color: #2d6a4f;
+        cursor: pointer;
+    }
+
+    .forgot-pwd {
+        color: #2d6a4f;
+        text-decoration: none;
+    }
+
+    .forgot-pwd:hover {
+        text-decoration: underline;
+    }
+
+    /* 登录按钮 */
+    .login-btn {
+        width: 100%;
+        background-color: #2d6a4f;
+        color: white;
+        border: none;
+        padding: 1rem;
+        border-radius: 4px;
+        font-size: 1.05rem;
+        cursor: pointer;
+        transition: all 0.3s;
+        letter-spacing: 1px;
+    }
+
+    .login-btn:hover {
+        background-color: #1b4d3e;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .login-btn:active {
+        transform: translateY(0);
+        box-shadow: none;
+    }
+
+    /* 分隔线 */
+    .divider {
+        display: flex;
+        align-items: center;
+        margin: 2rem 0;
+        color: #999;
+        font-size: 0.9rem;
+    }
+
+    .divider::before,
+    .divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background-color: #e0e9df;
+    }
+
+    .divider span {
+        padding: 0 1rem;
+    }
+
+    /* 注册链接 */
+    .register-link {
+        text-align: center;
+        margin-top: 2rem;
+        font-size: 0.95rem;
+        color: #555;
+    }
+
+    .register-link a {
+        color: #2d6a4f;
+        text-decoration: none;
+        font-weight: 500;
+        margin-left: 0.3rem;
+    }
+
+    .register-link a:hover {
+        text-decoration: underline;
+    }
+
+    /* 提示信息 */
+    .message {
+        padding: 0.9rem;
+        border-radius: 4px;
+        margin-bottom: 1.5rem;
+        text-align: center;
+        font-size: 0.95rem;
+    }
+
+    .success-message {
+        background-color: #f0fdf4;
+        color: #166534;
+        border: 1px solid #dcfce7;
+    }
+
+    .error-message {
+        background-color: #fef2f2;
+        color: #991b1b;
+        border: 1px solid #fee2e2;
+    }
+
+    /* 响应式调整 */
+    @media (max-width: 768px) {
+        .login-wrap {
+            margin: 2rem 1.5rem;
+            padding: 2rem 1.5rem;
+        }
+
+        .login-title {
+            font-size: 1.6rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block main %}
+<div class="login-wrap">
+    <!-- 提示信息（成功/错误） -->
+    {% if success %}
+    <div class="message success-message">{{ success }}</div>
+    {% endif %}
+    {% if error %}
+    <div class="message error-message">{{ error }}</div>
+    {% endif %}
+
+    <!-- 标题和图标 -->
+    <div class="login-icon">🥬</div>
+    <h2 class="login-title">用户登录</h2>
+
+    <!-- 登录表单 -->
+    <form method="post" id="loginForm">
+        <div class="form-group">
+            <label for="username">用户名</label>
+            <input type="text" id="username" name="username" class="form-control" placeholder="请输入用户名" required autofocus>
+            <span class="input-icon">👤</span>
+        </div>
+
+        <div class="form-group">
+            <label for="password">密码</label>
+            <input type="password" id="password" name="password" class="form-control" placeholder="请输入密码" required>
+            <span class="input-icon">🔒</span>
+        </div>
+
+        <div class="form-extra">
+            <label class="remember-me">
+                <input type="checkbox" name="remember" value="1"> 记住我
+            </label>
+            <a href="/forgot" class="forgot-pwd">忘记密码？</a>
+        </div>
+
+        <button type="submit" class="login-btn">登录</button>
+
+        <div class="divider">
+            <span>还没有账号？</span>
+        </div>
+
+        <div class="register-link">
+            点击 <a href="/register">立即注册</a>，开启蔬菜种植交流之旅
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+    // 登录表单验证
+    document.addEventListener('DOMContentLoaded', function() {
+        const loginForm = document.getElementById('loginForm');
+        
+        loginForm.addEventListener('submit', function(e) {
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+            
+            // 简单验证
+            if (!username) {
+                e.preventDefault();
+                showMessage('请输入用户名', false);
+                return;
+            }
+            
+            if (!password) {
+                e.preventDefault();
+                showMessage('请输入密码', false);
+                return;
+            }
+            
+            // 密码长度验证
+            if (password.length < 6) {
+                e.preventDefault();
+                showMessage('密码长度不能少于6位', false);
+                return;
+            }
+        });
+
+        // 提示信息函数（复用main.js中的showMessage，若未引入可使用此函数）
+        function showMessage(text, isSuccess = true) {
+            // 移除已存在的提示
+            const oldMsg = document.querySelector('.message');
+            if (oldMsg) oldMsg.remove();
+            
+            // 创建新提示
+            const msg = document.createElement('div');
+            msg.className = `message ${isSuccess ? 'success-message' : 'error-message'}`;
+            msg.textContent = text;
+            
+            // 添加到表单顶部
+            const loginWrap = document.querySelector('.login-wrap');
+            loginWrap.insertBefore(msg, loginWrap.firstChild);
+            
+            // 3秒后自动移除
+            setTimeout(() => {
+                msg.style.opacity = '0';
+                msg.style.transition = 'opacity 0.3s';
+                setTimeout(() => msg.remove(), 300);
+            }, 3000);
+        }
+    });
+</script>
+{% endblock %}

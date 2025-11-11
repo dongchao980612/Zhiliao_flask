@@ -1,0 +1,181 @@
+{% extends 'base/base.html' %}
+
+{% block title %}关于我们 - 知了蔬菜网{% endblock %}
+
+{% block head %}
+<style>
+    .about-container {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+    .about-header {
+        text-align: center;
+        margin-bottom: 3rem;
+        padding-bottom: 1.5rem;
+        border-bottom: 2px solid #e0e9df;
+    }
+    .about-header h2 {
+        color: #2d6a4f;
+        font-size: 2rem;
+        margin-bottom: 1rem;
+    }
+    .about-logo {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+    }
+    .about-section {
+        margin-bottom: 2.5rem;
+    }
+    .about-section h3 {
+        color: #2d6a4f;
+        font-size: 1.4rem;
+        margin-bottom: 1rem;
+        padding-left: 0.5rem;
+        border-left: 3px solid #2d6a4f;
+    }
+    .about-content {
+        color: #555;
+        line-height: 1.8;
+    }
+    .about-content p {
+        margin-bottom: 1rem;
+    }
+    .feature-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        margin: 1.5rem 0;
+    }
+    .feature-item {
+        background-color: #f8faf6;
+        padding: 1.5rem;
+        border-radius: 8px;
+        text-align: center;
+    }
+    .feature-icon {
+        font-size: 2rem;
+        color: #2d6a4f;
+        margin-bottom: 1rem;
+    }
+    .team-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+        margin: 2rem 0;
+    }
+    .team-member {
+        text-align: center;
+    }
+    .team-avatar {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        margin: 0 auto 1rem;
+        background-color: #e0e9df;
+        overflow: hidden;
+    }
+    .team-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .team-name {
+        font-weight: bold;
+        color: #333;
+    }
+    .team-role {
+        color: #777;
+        font-size: 0.9rem;
+        margin-top: 0.3rem;
+    }
+</style>
+{% endblock %}
+
+{% block main %}
+<div class="about-container">
+    <div class="about-header">
+        <div class="about-logo">🥬</div>
+        <h2>关于知了蔬菜网</h2>
+        <p>专注蔬菜种植技术与市场资讯的专业平台</p>
+    </div>
+
+    <div class="about-section">
+        <h3>平台简介</h3>
+        <div class="about-content">
+            <p>知了蔬菜网成立于2010年，是国内领先的蔬菜产业综合服务平台。我们致力于连接蔬菜种植户、经销商、农技专家和消费者，提供从种植到销售的全链条信息服务。</p>
+            <p>平台汇聚了全国300余名农业专家，累计发布蔬菜种植技术文章5000余篇，服务种植户超过10万人，已成为蔬菜从业者获取资讯、交流经验、提升技能的重要渠道。</p>
+        </div>
+    </div>
+
+    <div class="about-section">
+        <h3>我们的使命</h3>
+        <div class="about-content">
+            <p>通过技术赋能和信息共享，推动蔬菜产业标准化、科学化发展，帮助种植户提高产量和品质，促进农产品流通效率，最终实现"让优质蔬菜走进千家万户"的目标。</p>
+        </div>
+    </div>
+
+    <div class="about-section">
+        <h3>平台特色</h3>
+        <div class="feature-list">
+            <div class="feature-item">
+                <div class="feature-icon">📚</div>
+                <h4>专业技术资讯</h4>
+                <p>由农技专家撰写的种植技术、病虫害防治等专业内容</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">📊</div>
+                <h4>实时市场行情</h4>
+                <p>全国主要蔬菜批发市场价格动态与趋势分析</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">👨‍🌾</div>
+                <h4>种植户社区</h4>
+                <p>汇聚各地种植能手，分享实战经验与技巧</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🔍</div>
+                <h4>品种数据库</h4>
+                <p>收录1000+蔬菜品种的特性、种植要点与适种区域</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="about-section">
+        <h3>团队介绍</h3>
+        <div class="team-list">
+            <div class="team-member">
+                <div class="team-avatar">
+                    <img src="{{ url_for('static', filename='images/team1.jpg') }}" alt="张教授">
+                </div>
+                <div class="team-name">张明教授</div>
+                <div class="team-role">农业技术总顾问</div>
+            </div>
+            <div class="team-member">
+                <div class="team-avatar">
+                    <img src="{{ url_for('static', filename='images/team2.jpg') }}" alt="李经理">
+                </div>
+                <div class="team-name">李军</div>
+                <div class="team-role">平台创始人</div>
+            </div>
+            <div class="team-member">
+                <div class="team-avatar">
+                    <img src="{{ url_for('static', filename='images/team3.jpg') }}" alt="王专家">
+                </div>
+                <div class="team-name">王丽</div>
+                <div class="team-role">蔬菜育种专家</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="about-section">
+        <h3>发展历程</h3>
+        <div class="about-content">
+            <p>2010年：平台正式上线，聚焦华东地区蔬菜种植资讯</p>
+            <p>2015年：拓展至全国市场，注册用户突破5万</p>
+            <p>2018年：推出移动端APP，新增在线问答功能</p>
+            <p>2022年：与10家农业科研院所达成合作，建立专家库</p>
+            <p>2025年：启动"千村计划"，助力乡村振兴蔬菜产业发展</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

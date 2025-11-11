@@ -1,0 +1,228 @@
+{% extends 'base/base.html' %}
+
+{% block title %}联系我们 - 知了蔬菜网{% endblock %}
+
+{% block head %}
+<style>
+    .contact-container {
+        max-width: 900px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+    }
+    .contact-header {
+        grid-column: 1 / -1;
+        text-align: center;
+        margin-bottom: 1rem;
+    }
+    .contact-header h2 {
+        color: #2d6a4f;
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+    }
+    .contact-header p {
+        color: #777;
+    }
+    .contact-info {
+        background-color: #f8faf6;
+        padding: 2rem;
+        border-radius: 8px;
+    }
+    .contact-info h3 {
+        color: #2d6a4f;
+        font-size: 1.4rem;
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid #e0e9df;
+    }
+    .info-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+    .info-icon {
+        color: #2d6a4f;
+        font-size: 1.2rem;
+        margin-top: 0.3rem;
+    }
+    .info-content h4 {
+        font-weight: bold;
+        margin-bottom: 0.3rem;
+    }
+    .info-content p {
+        color: #555;
+    }
+    .contact-form {
+        padding: 2rem;
+        background-color: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .contact-form h3 {
+        color: #2d6a4f;
+        font-size: 1.4rem;
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid #e0e9df;
+    }
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+    .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: #555;
+        font-weight: 500;
+    }
+    .form-control {
+        width: 100%;
+        padding: 0.8rem;
+        border: 1px solid #e0e9df;
+        border-radius: 4px;
+        font-size: 1rem;
+        transition: border-color 0.3s;
+    }
+    .form-control:focus {
+        outline: none;
+        border-color: #2d6a4f;
+    }
+    textarea.form-control {
+        min-height: 150px;
+        resize: vertical;
+    }
+    .submit-btn {
+        background-color: #2d6a4f;
+        color: white;
+        border: none;
+        padding: 0.8rem 1.5rem;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+        font-size: 1rem;
+    }
+    .submit-btn:hover {
+        background-color: #1b4d3e;
+    }
+    .map-container {
+        grid-column: 1 / -1;
+        height: 300px;
+        border-radius: 8px;
+        overflow: hidden;
+        margin-top: 1rem;
+    }
+    .map-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .success-message {
+        grid-column: 1 / -1;
+        background-color: #f0fdf4;
+        color: #166534;
+        padding: 1rem;
+        border-radius: 4px;
+        text-align: center;
+        margin-bottom: 1rem;
+    }
+
+    @media (max-width: 768px) {
+        .contact-container {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block main %}
+<div class="contact-container">
+    <div class="contact-header">
+        <h2>联系我们</h2>
+        <p>如有任何问题、建议或合作意向，欢迎通过以下方式与我们联系</p>
+    </div>
+
+    {% if success %}
+    <div class="success-message">
+        您的留言已成功提交，我们将尽快与您联系，感谢您的关注！
+    </div>
+    {% endif %}
+
+    <div class="contact-info">
+        <h3>联系方式</h3>
+        
+        <div class="info-item">
+            <div class="info-icon">📍</div>
+            <div class="info-content">
+                <h4>办公地址</h4>
+                <p>北京市海淀区中关村南大街5号农业科学院大厦15层</p>
+            </div>
+        </div>
+        
+        <div class="info-item">
+            <div class="info-icon">📞</div>
+            <div class="info-content">
+                <h4>联系电话</h4>
+                <p>400-888-9999（工作日 9:00-18:00）</p>
+                <p>010-88776655（技术支持）</p>
+            </div>
+        </div>
+        
+        <div class="info-item">
+            <div class="info-icon">✉️</div>
+            <div class="info-content">
+                <h4>电子邮箱</h4>
+                <p>service@zhiliaoveg.com（客户服务）</p>
+                <p>cooperation@zhiliaoveg.com（商务合作）</p>
+            </div>
+        </div>
+        
+        <div class="info-item">
+            <div class="info-icon">🕒</div>
+            <div class="info-content">
+                <h4>工作时间</h4>
+                <p>周一至周五：9:00-18:00</p>
+                <p>周六至周日：10:00-16:00（仅客服）</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="contact-form">
+        <h3>留言咨询</h3>
+        <form method="post">
+            <div class="form-group">
+                <label for="name">您的姓名</label>
+                <input type="text" id="name" name="name" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label for="phone">联系电话</label>
+                <input type="tel" id="phone" name="phone" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label for="email">电子邮箱（选填）</label>
+                <input type="email" id="email" name="email" class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="subject">咨询主题</label>
+                <select id="subject" name="subject" class="form-control" required>
+                    <option value="">请选择</option>
+                    <option value="tech">技术咨询</option>
+                    <option value="market">市场行情</option>
+                    <option value="coop">商务合作</option>
+                    <option value="complaint">投诉建议</option>
+                    <option value="other">其他问题</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="message">留言内容</label>
+                <textarea id="message" name="message" class="form-control" required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">提交留言</button>
+        </form>
+    </div>
+
+    <div class="map-container">
+        <img src="{{ url_for('static', filename='images/map.jpg') }}" alt="办公地址地图">
+    </div>
+</div>
+{% endblock %}

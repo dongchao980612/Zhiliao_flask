@@ -3,11 +3,53 @@
 {% block title %}{{ article.title }}{% endblock %}
 
 {% block main %}
-    <div class="article-detail">
+ <div class="article-detail">
         <h1>{{ article.title }}</h1>
-        <div class="article-meta">发布时间: {{ article.create_time }}</div>
+        <div class="article-meta">
+            发布时间: {{ article.create_time }} | 
+            阅读量: {{ article.views or 0 }}
+        </div>
+        
         <div class="article-content">
-            <p>{{ article.content }}</p>
+            {# 将内容按换行分割成段落 #}
+            {% for paragraph in article.content.split('\n') %}
+                <p>{{ paragraph }}</p>
+            {% endfor %}
+        </div>
+        
+        <div class="article-actions">
+            <a href="/edit/{{ article.id }}" class="btn btn-edit">编辑文章</a>
+            <form action="/delete/{{ article.id }}" method="post" onsubmit="return confirm('确定要删除这篇文章吗？')">
+                <button type="submit" class="btn btn-delete">删除文章</button>
+            </form>
+        </div>
+
+        {# 评论区 #}
+        <div class="comment-section">
+            <h3>评论 ({{ article.comments|length or 0 }})</h3>
+            
+            {# 评论表单 #}
+            <form action="/comment/{{ article.id }}" method="post" class="comment-form" style="margin: 1.5rem 0;">
+                <div class="form-group">
+                    <textarea name="comment" rows="3" placeholder="写下你的评论..." required></textarea>
+                </div>
+                <button type="submit">提交评论</button>
+            </form>
+            
+            {# 评论列表 #}
+            {% if article.comments %}
+                {% for comment in article.comments %}
+                    <div class="comment">
+                        <div class="comment-author">游客</div>
+                        <div class="comment-content">{{ comment.content }}</div>
+                        <div class="comment-time" style="color: #777; font-size: 0.9rem;">
+                            {{ comment.time }}
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>暂无评论，快来抢沙发吧~</p>
+            {% endif %}
         </div>
     </div>
 {% endblock %}

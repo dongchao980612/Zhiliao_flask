@@ -1,0 +1,163 @@
+{% extends 'base/base.html' %}
+
+{% block title %}发布蔬菜资讯 - 知了蔬菜网{% endblock %}
+
+{% block head %}
+<style>
+    .publish-form {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    .form-title {
+        color: #2d6a4f;
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid #e0e9df;
+    }
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+    .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: #555;
+        font-weight: 500;
+    }
+    .form-control {
+        width: 100%;
+        padding: 0.8rem;
+        border: 1px solid #e0e9df;
+        border-radius: 4px;
+        font-size: 1rem;
+        transition: border-color 0.3s;
+    }
+    .form-control:focus {
+        outline: none;
+        border-color: #2d6a4f;
+    }
+    textarea.form-control {
+        min-height: 200px;
+        resize: vertical;
+    }
+    .form-hint {
+        color: #777;
+        font-size: 0.9rem;
+        margin-top: 0.3rem;
+    }
+    .btn-group {
+        margin-top: 2rem;
+        display: flex;
+        gap: 1rem;
+        justify-content: flex-end;
+    }
+    .btn {
+        padding: 0.8rem 1.5rem;
+        border-radius: 4px;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+    .btn-cancel {
+        background-color: #f1f5f2;
+        color: #555;
+        border: 1px solid #e0e9df;
+    }
+    .btn-cancel:hover {
+        background-color: #e0e9df;
+    }
+    .btn-submit {
+        background-color: #2d6a4f;
+        color: white;
+        border: none;
+    }
+    .btn-submit:hover {
+        background-color: #1b4d3e;
+    }
+    .image-upload {
+        border: 2px dashed #e0e9df;
+        padding: 2rem;
+        text-align: center;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: border-color 0.3s;
+    }
+    .image-upload:hover {
+        border-color: #2d6a4f;
+    }
+    .upload-icon {
+        font-size: 2rem;
+        color: #2d6a4f;
+        margin-bottom: 0.5rem;
+    }
+</style>
+{% endblock %}
+
+{% block main %}
+<form class="publish-form" method="post" enctype="multipart/form-data">
+    <h2 class="form-title">发布蔬菜资讯</h2>
+    
+    <div class="form-group">
+        <label for="name">蔬菜名称</label>
+        <input type="text" id="name" name="name" class="form-control" placeholder="例如：有机豌豆、大棚黄瓜" required>
+    </div>
+    
+    <div class="form-group">
+        <label for="category">所属类别</label>
+        <select id="category" name="category" class="form-control" required>
+            <option value="">请选择类别</option>
+            <option value="豌豆">豌豆</option>
+            <option value="瓜类">瓜类</option>
+            <option value="叶菜类">叶菜类</option>
+            <option value="根茎类">根茎类</option>
+            <option value="菌菇类">菌菇类</option>
+            <option value="其他">其他</option>
+        </select>
+    </div>
+    
+    <div class="form-group">
+        <label for="image">上传图片</label>
+        <div class="image-upload">
+            <div class="upload-icon">📷</div>
+            <p>点击或拖拽图片到此处上传</p>
+            <input type="file" id="image" name="image" accept="image/*" style="display: none;">
+        </div>
+        <div class="form-hint">提示：支持JPG、PNG格式，建议尺寸800×600像素</div>
+    </div>
+    
+    <div class="form-group">
+        <label for="planting_tech">种植技术</label>
+        <textarea id="planting_tech" name="planting_tech" class="form-control" placeholder="请详细描述种植技术、管理方法等..."></textarea>
+    </div>
+    
+    <div class="form-group">
+        <label for="tips">种植小贴士</label>
+        <textarea id="tips" name="tips" class="form-control" placeholder="分享一些实用的种植技巧、注意事项..."></textarea>
+    </div>
+    
+    <div class="form-group">
+        <label for="market_info">市场行情</label>
+        <textarea id="market_info" name="market_info" class="form-control" placeholder="当前市场价格、供需情况等..."></textarea>
+    </div>
+    
+    <div class="btn-group">
+        <button type="button" class="btn btn-cancel" onclick="window.history.back()">取消</button>
+        <button type="submit" class="btn btn-submit">发布资讯</button>
+    </div>
+</form>
+{% endblock %}
+
+{% block script %}
+<script>
+    // 图片上传区域交互
+    document.querySelector('.image-upload').addEventListener('click', function() {
+        document.getElementById('image').click();
+    });
+    
+    // 显示已选择的图片名
+    document.getElementById('image').addEventListener('change', function(e) {
+        if (e.target.files.length > 0) {
+            document.querySelector('.image-upload p').textContent = `已选择：${e.target.files[0].name}`;
+        }
+    });
+</script>
+{% endblock %}

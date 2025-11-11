@@ -1,0 +1,173 @@
+{% extends 'base/base.html' %}
+
+{% block title %}注册 - 知了蔬菜网{% endblock %}
+
+{% block head %}
+<style>
+
+
+    .register-container {
+        max-width: 450px;
+        margin: 2rem auto;
+        padding: 2rem;
+        background-color: white;
+        border-radius: 8px;
+        box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+    }
+    .register-title {
+        color: #2d6a4f;
+        text-align: center;
+        margin-bottom: 1.5rem;
+        font-size: 1.8rem;
+    }
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+    .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: #555;
+        font-weight: 500;
+    }
+    .form-control {
+        width: 100%;
+        padding: 0.8rem;
+        border: 1px solid #e0e9df;
+        border-radius: 4px;
+        font-size: 1rem;
+        transition: border-color 0.3s;
+    }
+    .form-control:focus {
+        outline: none;
+        border-color: #2d6a4f;
+    }
+    .form-hint {
+        color: #777;
+        font-size: 0.9rem;
+        margin-top: 0.3rem;
+    }
+    .register-btn {
+        width: 100%;
+        background-color: #2d6a4f;
+        color: white;
+        border: none;
+        padding: 0.8rem;
+        border-radius: 4px;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: background-color 0.3s;
+    }
+    .register-btn:hover {
+        background-color: #1b4d3e;
+    }
+    .link-text {
+        text-align: center;
+        margin-top: 1.5rem;
+        color: #555;
+    }
+    .link-text a {
+        color: #2d6a4f;
+        text-decoration: none;
+    }
+    .link-text a:hover {
+        text-decoration: underline;
+    }
+    .success-message {
+        color: #2ecc71;
+        padding: 0.8rem;
+        background-color: #f0fdf4;
+        border-radius: 4px;
+        margin-bottom: 1.5rem;
+        text-align: center;
+    }
+    .error-message {
+        color: #e74c3c;
+        padding: 0.8rem;
+        background-color: #fef2f2;
+        border-radius: 4px;
+        margin-bottom: 1.5rem;
+        text-align: center;
+    }
+    .code-group {
+        display: flex;
+        gap: 10px;
+    }
+    .code-group .form-control {
+        flex: 1;
+    }
+    .get-code-btn {
+        padding: 0 1rem;
+        background-color: #2d6a4f;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+        white-space: nowrap;
+    }
+    .get-code-btn:disabled {
+        background-color: #ccc;
+        cursor: not-allowed;
+    }
+    .get-code-btn:hover:not(:disabled) {
+        background-color: #1677ff;
+    }
+</style>
+{% endblock %}
+
+{% block main %}
+<div class="register-container">
+    <h2 class="register-title">用户注册</h2>
+    
+    {% if success %}
+    <div class="success-message">{{ success }}</div>
+    {% endif %}
+    
+    {% if error %}
+    <div class="error-message">{{ error }}</div>
+    {% endif %}
+    
+    <form method="post">
+        <div class="form-group">
+            <label for="email">邮箱</label>
+            <input type="email" id="email" name="email" class="form-control" placeholder="请输入邮箱" required>
+            <div class="form-hint">请输入有效的邮箱地址，用于接收验证码</div>
+        </div>
+
+        <div class="form-group">
+            <label for="code">验证码</label>
+            <div class="code-group">
+                <input type="text" id="code" name="code" class="form-control" placeholder="请输入验证码" required>
+                <button type="button" id="getCodeBtn" class="get-code-btn">获取验证码</button>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="username">用户名</label>
+            <input type="text" id="username" name="username" class="form-control" placeholder="请设置用户名" required>
+            <div class="form-hint">用户名长度为4-20个字符</div>
+        </div>
+        
+        <div class="form-group">
+            <label for="password">设置密码</label>
+            <input type="password" id="password" name="password" class="form-control" placeholder="请设置密码" required>
+            <div class="form-hint">密码长度不少于6位，包含数字和字母</div>
+        </div>
+        
+        <div class="form-group">
+            <label for="confirm_password">确认密码</label>
+            <input type="password" id="confirm_password" name="confirm_password" class="form-control" placeholder="请再次输入密码" required>
+        </div>
+        
+        <button type="submit" class="register-btn">注册账号</button>
+    </form>
+    
+    <div class="link-text">
+        已有账号？<a href="/login">立即登录</a>
+    </div>
+</div>
+{% endblock %}
+
+{% block script %}
+    <script src="{{ url_for('static', filename='js/register.js') }}"></script>
+{% endblock %}
